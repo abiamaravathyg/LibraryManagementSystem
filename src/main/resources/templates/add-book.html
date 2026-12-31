@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add New Book</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #141b2d;
+            color: white;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: #1e283e;
+            padding: 35px;
+            border-radius: 15px;
+        }
+
+        h1 {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 8px;
+            color: #cbd5e1;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #40506b;
+            border-radius: 7px;
+            background: #141b2d;
+            color: white;
+        }
+
+        button {
+            margin-top: 25px;
+            padding: 13px 22px;
+            background: #377dff;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        a {
+            color: #75a5ff;
+            text-decoration: none;
+            margin-left: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📚 Add New Book</h1>
+
+    <form th:action="@{/books/save}" th:object="${book}" method="post">
+
+        <label>Book Title</label>
+        <input type="text" th:field="*{title}" required>
+
+        <label>Author</label>
+        <input type="text" th:field="*{author}" required>
+
+        <label>ISBN</label>
+        <input type="text" th:field="*{isbn}" required>
+
+        <label>Category</label>
+        <input type="text" th:field="*{category}" required>
+
+        <label>Quantity</label>
+        <input type="number" th:field="*{quantity}" min="0" required>
+
+        <label>Available Quantity</label>
+        <input type="number" th:field="*{availableQuantity}" min="0" required>
+
+        <button type="submit">Save Book</button>
+
+        <a th:href="@{/books}">Cancel</a>
+
+    </form>
+
+</div>
+
+</body>
+</html>

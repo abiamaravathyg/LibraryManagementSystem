@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Members</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #141b2d;
+            color: white;
+            padding: 40px;
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            background: #377dff;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: white;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #1e283e;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid #35415a;
+        }
+
+        th {
+            background: #263650;
+        }
+
+        .action {
+            color: #75a5ff;
+            margin-right: 12px;
+            text-decoration: none;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #aab5c8;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            color: #75a5ff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top">
+        <h1>👥 Manage Members</h1>
+        <a th:href="@{/members/add}" class="btn">+ Add New Member</a>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Address</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="member : ${members}">
+                <td th:text="${member.id}"></td>
+                <td th:text="${member.name}"></td>
+                <td th:text="${member.email}"></td>
+                <td th:text="${member.phone}"></td>
+                <td th:text="${member.address}"></td>
+                <td>
+                    <a class="action"
+                       th:href="@{/members/edit/{id}(id=${member.id})}">Edit</a>
+
+                    <a class="action"
+                       th:href="@{/members/delete/{id}(id=${member.id})}"
+                       onclick="return confirm('Delete this member?')">Delete</a>
+                </td>
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(members)}">
+                <td colspan="6" class="empty">
+                    No members registered yet.
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a th:href="@{/}" class="back">← Back to Dashboard</a>
+
+</body>
+</html>

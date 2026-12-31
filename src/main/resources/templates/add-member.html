@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add New Member</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #141b2d;
+            color: white;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: #1e283e;
+            padding: 35px;
+            border-radius: 15px;
+        }
+
+        h1 {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 8px;
+            color: #cbd5e1;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #40506b;
+            border-radius: 7px;
+            background: #141b2d;
+            color: white;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        button {
+            margin-top: 25px;
+            padding: 13px 22px;
+            background: #377dff;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        a {
+            color: #75a5ff;
+            text-decoration: none;
+            margin-left: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>👤 Add New Member</h1>
+
+    <form th:action="@{/members/save}" th:object="${member}" method="post">
+
+        <label>Full Name</label>
+        <input type="text" th:field="*{name}" required>
+
+        <label>Email</label>
+        <input type="email" th:field="*{email}" required>
+
+        <label>Phone Number</label>
+        <input type="tel" th:field="*{phone}" required>
+
+        <label>Address</label>
+        <textarea th:field="*{address}" rows="3" required></textarea>
+
+        <button type="submit">Save Member</button>
+
+        <a th:href="@{/members}">Cancel</a>
+
+    </form>
+
+</div>
+
+</body>
+</html>
