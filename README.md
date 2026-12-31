@@ -22,14 +22,13 @@ A web-based Library Management System developed using Java and Spring Boot.
 ## Screenshots
 
 ### Dashboard
-![Dashboard](LibraryManagementSystem_Dashboard.png)
+![Dashboard](screenshots/LibraryManagementSystem_Dashboard.png)
 
 ### Book Management
-![Book Management](BookManagement.png)
+![Book Management](screenshots/BookManagement.png)
 
 ### Member Management
-![Member Management](MemberManagement.png)
-
+![Member Management](screenshots/MemberManagement.png)
 ## Developer
 **Abi Amaravathy G**
 
