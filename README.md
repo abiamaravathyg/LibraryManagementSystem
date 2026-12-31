@@ -51,12 +51,17 @@ A web-based Library Management System developed using **Java and Spring Boot** t
 
 ## How to Run the Project
 
-1. Clone this repository.
-2. Open the project in Eclipse or another Java IDE.
-3. Create the MySQL database using the provided SQL script.
-4. Update the database credentials in `application.properties`.
-5. Run the Spring Boot application.
-6. Open your browser and visit `http://localhost:8090`.
+1. Clone this repository to your computer.
+2. Open the project in Eclipse or any Java IDE.
+3. Make sure Java 21 and Maven are installed.
+4. Create the MySQL database by executing the SQL script available in the `database` folder.
+5. Update your MySQL username and password in `src/main/resources/application.properties`.
+6. Run the `LibraryManagementSystemApplication.java` file as a Spring Boot application.
+7. Once the application starts successfully, open your browser and visit:
+
+   `http://localhost:8090`
+
+**Note:** The application runs locally on your computer. The localhost link is accessible only while the Spring Boot application is running.
 
 ## Developer
 
